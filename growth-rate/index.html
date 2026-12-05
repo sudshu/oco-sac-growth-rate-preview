@@ -359,14 +359,13 @@ td.txt,th.txt{text-align:left}
 /* The GRESO method explainer at the top of Methods, on both versions (decision 170; the user, 2026-12-05: "I want this
    video to go on top of the method section of the growth rate chart"). Click-to-play, as on the El Niño watch page: the
    thumbnail is in the page and the youtube-nocookie.com player loads only when the reader presses play. */
-#methodVideo{--method-video-max-width:760px;max-width:var(--method-video-max-width);margin:0}
+#methodVideo{--method-video-max-width:760px;max-width:var(--method-video-max-width);margin:0 0 1rem}   /* the space the caption gave */
 #methodVideo button,#methodVideo iframe{display:block;width:100%;aspect-ratio:16/9;box-sizing:border-box;border:1px solid var(--rule);border-radius:10px;background:#000}
 #methodVideo button{position:relative;padding:0;overflow:hidden;cursor:pointer}
 #methodVideo img{display:block;width:100%;height:100%;object-fit:cover}
 #methodVideo .play-icon{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:76px;height:52px;border-radius:14px;background:rgba(0,0,0,.75)}
 #methodVideo .play-icon::after{content:"";position:absolute;top:15px;left:30px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent white}
 #methodVideo button:hover .play-icon,#methodVideo button:focus-visible .play-icon{background:var(--accent)}
-#methodVideo figcaption{color:var(--muted);font-size:.92rem}
 html:not(.js) #methodVideo button{display:none}
 .methods details{border-top:1px solid var(--rule);padding:.15rem 0}
 .methods details:last-child{border-bottom:1px solid var(--rule)}
@@ -725,7 +724,8 @@ html.js .anntbl-wrap:not(.open){display:none}
           <span class="play-icon" aria-hidden="true"></span>
         </button>
         <noscript><a href="https://youtu.be/Q9D5HPVXIKM">Watch Earth's Carbon Pulse: How Satellites Measure CO₂ Growth on YouTube</a></noscript>
-        <figcaption>Video: how satellites measure the CO₂ growth rate (5:36).</figcaption>
+        <!-- no caption (user, 2026-12-05: '"Video: how satellites measure the CO₂ growth rate (5:36)." this is not
+             needed in the "grwoth rate page"'); the button's name gives the title and length -->
       </figure>
       <details id="howCalc">
         <summary>How we calculate the growth rate</summary>
