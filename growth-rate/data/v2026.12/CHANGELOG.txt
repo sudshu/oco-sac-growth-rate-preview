@@ -1,0 +1,33 @@
+GRESO growth-rate data: CHANGELOG
+=================================
+
+v2026.12 (built 2026-12-05T01:19:41Z)
+  - Data end 2026-11-29 (was 2026-10-31); monthly values to 2026-10 (was 2026-09).
+  - OCO-2 now corrects for the tropospheric retrieval prior. Both satellites fit the seasonal cycle on bins
+    before 2026.
+  - Monthly rises use actual calendar days. Global rates average three months and latitude bands average five.
+  - Partial final windows need at least four observed days. GOSAT observations end on 10 Nov 2026.
+  - The new monthly land and carbon budget and the annual budget use fossil emissions net of cement
+    carbonation. Land includes land-use change.
+  Changes to earlier values since v2026.11:
+  - Annual OCO-2 (ppm/yr): largest revision 0.05; 2015 2.99 -> 3.03, 2016 2.71 -> 2.69, 2017 2.05 -> 2.02,
+    2020 2.32 -> 2.30, 2022 1.92 -> 1.90, 2023 3.10 -> 3.13, 2024 3.48 -> 3.52, 2025 1.97 -> 1.92.
+  - Annual GOSAT (ppm/yr): unchanged.
+  - Annual NOAA MBL (ppm/yr): largest revision 0.03; 2011 1.74 -> 1.73, 2012 2.41 -> 2.42, 2016 2.83 -> 2.84,
+    2019 2.50 -> 2.48, 2020 2.32 -> 2.34, 2022 2.24 -> 2.23, 2024 3.76 -> 3.75, 2025 2.06 -> 2.03.
+  - Monthly OCO-2 (ppm/yr): largest revision of a month final in v2026.11 0.43 (2026-04); months provisional
+    or early in v2026.11: 2026-06 2.66 -> 2.59, 2026-07 3.44 -> 3.74, 2026-08 4.62 -> 4.43, 2026-09 5.04 ->
+    4.80; new month 2026-10.
+  - Monthly GOSAT (ppm/yr): largest revision of a month final in v2026.11 0.35 (2018-05); of the months
+    provisional or early in v2026.11, largest 0.31 (2026-08).
+  - Monthly NOAA-derived (ppm/yr): largest revision of a month final in v2026.11 1.05 (2026-03); of the months
+    provisional or early in v2026.11, largest 0.43 (2026-06); new month 2026-07.
+  - 10-degree bands, OCO-2 (ppm/yr): largest revision of a month final in v2026.11 0.34 (2025-02, band centred
+    at -45 degrees).
+  - 10-degree bands, GOSAT (ppm/yr): largest revision of a month final in v2026.11 0.08 (2026-03, band centred
+    at 45 degrees).
+
+v2026.11 (built 2026-11-14T01:51:51Z): first public release.
+  - Method: GRESO 1.x (baseline 2026-01-12, 16-day bins dated at their effective time, seasonal fit solved
+    exactly).
+  - Each later release adds an entry above this one: what changed, and any change to earlier values.

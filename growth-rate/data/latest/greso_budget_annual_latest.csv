@@ -1,35 +1,37 @@
-# GRESO OCO-2 atmospheric growth in mass units, emissions and airborne fraction (annual)
-# Release: v2026.11    Built: 2026-11-14T01:51:51Z    Data end: 2026-10-31 (OCO-2 and GOSAT)
+# GRESO annual atmospheric growth, net land flux and carbon budget
+# Release: v2026.12    Built: 2026-12-05T01:19:41Z    Data end: 2026-11-29 (OCO-2)
 # Producer: OCO Science Applications and Partnerships Center (OCO-SAC), Caltech.
 # Creator: Sudhanshu Pandey (Caltech; Jet Propulsion Laboratory, Caltech).
+# OCO-2 uses a troposphere-only prior correction. Both satellites remove harmonics fitted before 2026.
+# A partial last bin needs four observed days. Scale rises by 365.25/days before the 3-month global or 5-month band mean.
+# The budget subtracts cement carbonation from fossil emissions. Net land flux includes land-use change.
 #
-# Columns (PgC/yr unless noted):
-#   growth_ppm_yr, growth_PgC_yr, growth_unc1s_PgC_yr = OCO-2 annual growth in ppm/yr and PgC/yr, and its 1-sigma.
-#   E_FF_PgC_yr = fossil CO2 emissions; E_LUC_PgC_yr = land-use change; E_total_PgC_yr = their sum.
-#   airborne_fraction = growth_PgC_yr / E_total_PgC_yr; implied_sink_PgC_yr = E_total_PgC_yr - growth_PgC_yr.
-#   gcb2025_atm_growth_PgC_yr, af_gcb2025 = the Global Carbon Budget 2025 atmospheric growth and airborne
-#     fraction; af_noaa_mbl = airborne fraction from NOAA's annual increase (co2_gr_gl.txt, file created
-#     2026-10-09).
-#   Emissions to 2024 and the GCB growth term: Friedlingstein et al. (2026), Global Carbon Budget 2025, Earth Syst. Sci. Data 18, 3211-3288, doi:10.5194/essd-18-3211-2026; data doi:10.18160/GCP-2025 (CC BY 4.0).
-#   Emissions from 2025: Carbon Monitor, carbonmonitor.org (Liu et al. 2020, arXiv:2004.13614), x 1.020, plus extrapolated land-use change (provisional).
-#   NOAA: Lan, X., Tans, P. and Thoning, K.W., Trends in globally-averaged CO2 determined from NOAA GML measurements, doi:10.15138/9N0H-ZH07.
+# Growth is OCO-2 from January 1 to January 1. Mass fluxes are in PgC/yr.
+# E_FF is gross fossil emissions. E_total is E_FF minus cement carbonation. E_LUC is shown for reference.
+# The emissions columns retain three decimals. Fractions and residuals use the source precision before rounding.
+# Ocean uptake is negative. Net land includes land-use change. Land = growth - E_total - ocean.
+# Airborne shares divide OCO-2, NOAA or GCB atmospheric growth by E_total. Implied uptake = E_total - growth.
+# For 2025, cement and land use hold at 2024. Ocean uptake follows its 2010-2024 linear trend.
+# NOAA co2_gr_gl.txt from 2026-11-19. Lan, X., Tans, P. and Thoning, K.W., Trends in globally-averaged CO2 determined from NOAA GML measurements, doi:10.15138/9N0H-ZH07.
+# Friedlingstein et al. (2026), Global Carbon Budget 2025, Earth Syst. Sci. Data 18, 3211-3288, doi:10.5194/essd-18-3211-2026; data doi:10.18160/GCP-2025 (CC BY 4.0)
+# Carbon Monitor, carbonmonitor.org (Liu et al. 2020, arXiv:2004.13614)
 #
 # Citation: Pandey, S., O'Dell, C. W., Frankenberg, C., Payne, V. H., & Wennberg, P. O. (2026). GRESO Portal:
-#   whole-atmosphere CO2 growth rates from satellite observations, data release v2026.11. OCO Science
+#   whole-atmosphere CO2 growth rates from satellite observations, data release v2026.12. OCO Science
 #   Applications and Partnerships Center, Caltech. https://doi.org/10.82941/ocosac.greso.co2
-# This release on CaltechDATA: https://doi.org/10.82941/ocosac.greso.co2.data.v2026.11
+# This release on CaltechDATA: https://doi.org/10.82941/ocosac.greso.co2.data.v2026.12
 # Licence: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the GRESO columns; third-party columns keep their own terms.
-# Method: Pandey et al. (2024), AGU Advances 5, e2023AV001145, doi:10.1029/2023AV001145. More in README_v2026.11.txt.
+# Method: Pandey et al. (2024), AGU Advances 5, e2023AV001145, doi:10.1029/2023AV001145. More in README_v2026.12.txt.
 #
-year,growth_ppm_yr,growth_PgC_yr,growth_unc1s_PgC_yr,E_FF_PgC_yr,E_LUC_PgC_yr,E_total_PgC_yr,airborne_fraction,implied_sink_PgC_yr,gcb2025_atm_growth_PgC_yr,af_gcb2025,af_noaa_mbl,emissions_source,growth_status,af_status
-2015,2.99,6.35,0.18,9.66,1.78,11.44,0.555,5.09,6.27,0.548,0.548,GCB2025_v1.0,final,final
-2016,2.71,5.76,0.18,9.66,1.47,11.13,0.517,5.37,6.03,0.542,0.540,GCB2025_v1.0,final,final
-2017,2.05,4.35,0.18,9.82,1.45,11.27,0.387,6.91,4.55,0.403,0.403,GCB2025_v1.0,final,final
-2018,2.48,5.27,0.23,10.03,1.33,11.36,0.464,6.09,5.08,0.447,0.447,GCB2025_v1.0,final,final
-2019,2.74,5.82,0.22,10.12,1.33,11.46,0.508,5.64,5.31,0.464,0.464,GCB2025_v1.0,final,final
-2020,2.32,4.93,0.24,9.60,1.23,10.83,0.455,5.90,4.95,0.457,0.455,GCB2025_v1.0,final,final
-2021,2.28,4.84,0.20,10.06,1.27,11.33,0.427,6.49,5.03,0.444,0.446,GCB2025_v1.0,final,final
-2022,1.92,4.08,0.14,10.24,1.31,11.55,0.353,7.47,4.86,0.421,0.412,GCB2025_v1.0,final,final
-2023,3.10,6.58,0.15,10.40,1.29,11.69,0.563,5.11,5.73,0.490,0.489,GCB2025_v1.0,final,final
-2024,3.48,7.39,0.17,10.54,1.25,11.79,0.627,4.39,7.92,0.672,0.678,GCB2025_v1.0,final,final
-2025,1.97,4.18,0.18,10.55,1.14,11.69,0.358,7.50,,,0.374,low_latency_CMx1.020_plus_extrapolated_LUC,final,provisional
+year,growth_ppm_yr,growth_PgC_yr,growth_unc1s_PgC_yr,E_FF_PgC_yr,cement_carbonation_PgC_yr,E_LUC_PgC_yr,E_total_PgC_yr,ocean_PgC_yr,land_PgC_yr,implied_sink_PgC_yr,airborne_fraction,gcb2025_atm_growth_PgC_yr,af_gcb2025,af_noaa_mbl,emissions_source,growth_status,af_status,ocean_extrapolated
+2015,3.0252,6.4256,0.1763,9.663,0.1895,1.777,9.473,-3.1683,0.1209,3.0474,0.6783,6.2658,0.6614,0.6614,GCB 2025 v1.0,final,final,False
+2016,2.6886,5.7107,0.1784,9.660,0.1922,1.467,9.467,-3.2876,-0.4691,3.7568,0.6032,6.0322,0.6371,0.6371,GCB 2025 v1.0,final,final,False
+2017,2.0247,4.3004,0.1827,9.818,0.1952,1.449,9.623,-3.1233,-2.1995,5.3228,0.4469,4.5454,0.4723,0.4723,GCB 2025 v1.0,final,final,False
+2018,2.4775,5.2623,0.2251,10.026,0.1997,1.332,9.826,-3.2147,-1.3490,4.5637,0.5355,5.0764,0.5166,0.5166,GCB 2025 v1.0,final,final,False
+2019,2.7437,5.8277,0.2230,10.122,0.2096,1.334,9.912,-3.2423,-0.8424,4.0846,0.5879,5.3100,0.5357,0.5314,GCB 2025 v1.0,final,final,False
+2020,2.3036,4.8929,0.2358,9.596,0.2136,1.233,9.382,-3.2433,-1.2457,4.4891,0.5215,4.9489,0.5275,0.5298,GCB 2025 v1.0,final,final,False
+2021,2.2848,4.8529,0.2039,10.062,0.2244,1.271,9.837,-3.1446,-1.8400,4.9846,0.4933,5.0339,0.5117,0.5139,GCB 2025 v1.0,final,final,False
+2022,1.9034,4.0428,0.1381,10.242,0.2209,1.306,10.021,-3.1205,-2.8581,5.9786,0.4034,4.8640,0.4854,0.4726,GCB 2025 v1.0,final,final,False
+2023,3.1343,6.6573,0.1466,10.397,0.2274,1.295,10.169,-3.2754,-0.2368,3.5122,0.6546,5.7348,0.5639,0.5618,GCB 2025 v1.0,final,final,False
+2024,3.5199,7.4763,0.1678,10.535,0.2243,1.252,10.310,-3.3889,0.5550,2.8339,0.7251,7.9225,0.7684,0.7725,GCB 2025 v1.0,final,final,False
+2025,1.9219,4.0822,0.1763,10.548,0.2243,1.252,10.323,-3.3729,-2.8682,6.2411,0.3954,,,0.4177,Carbon Monitor fossil estimate (provisional),final,provisional,True
