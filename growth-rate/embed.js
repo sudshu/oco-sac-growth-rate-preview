@@ -1,28 +1,13 @@
-/* OCO-SAC CO2 growth-rate dashboard: the script for a page that embeds it (decision 104).
-   Put the dashboard in an iframe with the data-oco-sac-embed attribute, then this script once anywhere on the page:
-
-     <iframe src="https://DASHBOARD-HOST/growth-rate/?embed=1" data-oco-sac-embed
-             title="Whole-atmosphere CO2 growth rate from satellite observations"
-             style="display:block;width:100%;height:2400px;border:0"></iframe>
-     <script src="https://DASHBOARD-HOST/growth-rate/embed.js"></script>
-
-   It sizes each such iframe to the dashboard's height, again whenever that changes (Methods or a table opened, a new
-   width), so the dashboard never scrolls inside its frame. It scrolls this page when a link inside the dashboard points
-   further down it, and it tells the dashboard which part of the frame is in view, so the dashboard's picture preview and
-   tooltips open there. Optional: data-oco-sac-offset="80" on the iframe if this page has a fixed header 80 px tall.
-   It reads nothing from this page but the frame's position and the window's height, and sets only the frame's height
-   and this page's scroll position. Messages are checked against the frame's own window and origin. Plain ES5. */
 (function () {
   "use strict";
   var FROM = "oco-sac-growth-rate", TO = "oco-sac-growth-rate-host", frames = [];
-
   function originOf(src) {
     try { return new URL(src, location.href).origin; }
     catch (e) { var a = document.createElement("a"); a.href = src; return a.protocol + "//" + a.host; }
   }
   function offset(f) { return Math.max(0, parseFloat(f.el.getAttribute("data-oco-sac-offset")) || 0); }
-  function tell(f) {   // the part of the frame in this window, below a fixed header, in the frame's own coordinates
-    var w = f.el.contentWindow; if (!w || !f.live) return;   // not before the dashboard is in the frame
+  function tell(f) {
+    var w = f.el.contentWindow; if (!w || !f.live) return;
     var r = f.el.getBoundingClientRect(), off = offset(f);
     try {
       w.postMessage({ source: TO, v: 1, type: "viewport", top: off - (r.top + f.el.clientTop),
@@ -35,8 +20,6 @@
       var known = false;
       for (var j = 0; j < frames.length; j++) if (frames[j].el === els[i]) known = true;
       if (known) continue;
-      // live: the frame has loaded or spoken (the dashboard repeats its height until this script answers, so a frame
-      // that loaded before this script ran is found too)
       var f = { el: els[i], origin: originOf(els[i].getAttribute("src") || ""), live: false };
       frames.push(f);
       els[i].addEventListener("load", (function (f) { return function () { f.origin = originOf(f.el.getAttribute("src") || ""); f.live = true; tell(f); }; })(f));
@@ -62,11 +45,11 @@
   window.addEventListener("message", function (e) {
     var d = e.data;
     if (!d || typeof d !== "object" || d.source !== FROM) return;
-    if (!handle(e, d)) { find(); handle(e, d); }   // a frame added after this script ran
+    if (!handle(e, d)) { find(); handle(e, d); }
   });
   var queued = false;
   function tellAll() { queued = false; for (var i = 0; i < frames.length; i++) tell(frames[i]); }
-  function moved() {   // once a frame
+  function moved() {
     if (queued) return;
     queued = true;
     if (window.requestAnimationFrame) window.requestAnimationFrame(tellAll); else setTimeout(tellAll, 16);
